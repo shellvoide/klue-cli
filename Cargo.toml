@@ -1,0 +1,17 @@
+[package]
+name = "klue-cli"
+version = "0.1.0"
+edition = "2024"
+description = "Command-line interface for KLUE, Shellvoide's penetration testing platform"
+license = "LGPL-2.1-only"
+repository = "https://github.com/shellvoide/klue-cli"
+
+[[bin]]
+name = "klue"
+path = "src/main.rs"
+
+[dependencies]
+clap = { version = "4.6", features = ["derive"] }
+
+[lints.rust]
+unsafe_code = "forbid"
