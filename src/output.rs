@@ -217,7 +217,7 @@ pub fn truncate(text: &str, max: usize) -> String {
     cut
 }
 
-/// "5m ago", "in 3d", or the date for anything older than a month.
+/// "5m ago", "in 3d", "in 89d", or the date for anything more than a month ago.
 pub fn relative(timestamp: &str) -> String {
     let Ok(then) = timestamp.parse::<jiff::Timestamp>() else {
         return timestamp.to_string();
@@ -235,6 +235,8 @@ pub fn relative(timestamp: &str) -> String {
         60..3_600 => format!("{}m", amount / 60),
         3_600..86_400 => format!("{}h", amount / 3_600),
         86_400..2_592_000 => format!("{}d", amount / 86_400),
+        // A key's expiry is usually months ahead: a count of days says more than a date.
+        _ if future => format!("{}d", amount / 86_400),
         _ => return date(then),
     };
     if future {

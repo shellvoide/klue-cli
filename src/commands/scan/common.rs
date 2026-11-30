@@ -830,11 +830,14 @@ fn finish(
 ) -> Result<()> {
     let counts = &value["scan"]["findings_by_severity"];
     if !printed_json(ctx, reply) {
+        // `counts_text` is coloured, so it can't sit inside `paint(DIM, …)`: each
+        // colour's reset would end the dim part-way through the line.
         println!(
-            "{} {}  {}",
+            "{} {}  {} {}",
             paint(BOLD, value["scan"].text("name")),
             output::status(status),
-            paint(DIM, format!("findings: {}", counts_text(counts)))
+            paint(DIM, "findings:"),
+            counts_text(counts)
         );
         print_findings(value, id);
     }
